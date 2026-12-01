@@ -67,6 +67,31 @@ def test_clean_captcha_rejects_corrupt_image() -> None:
         clean_captcha(b"not-an-image")
 
 
+@pytest.mark.parametrize("preprocess", [False, True])
+def test_solve_image_normalizes_corrupt_image_errors(
+    preprocess: bool, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fail_if_called():
+        raise AssertionError("OCR must not receive corrupt image bytes")
+
+    monkeypatch.setattr("aethersolver.image_captcha._get_ocr", fail_if_called)
+
+    with pytest.raises(ImageDecodeError):
+        solve_image(b"not-an-image", preprocess=preprocess)
+
+
+def test_solve_image_normalizes_pillow_decompression_bomb(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def raise_bomb(*args, **kwargs):
+        raise Image.DecompressionBombError("fixture exceeds pixel limit")
+
+    monkeypatch.setattr("aethersolver.image_captcha.Image.open", raise_bomb)
+
+    with pytest.raises(ImageDecodeError):
+        solve_image(_png_bytes(), preprocess=False)
+
+
 def test_solve_image_uses_lazy_ocr_and_normalizes_text(monkeypatch: pytest.MonkeyPatch) -> None:
     class FakeOcr:
         def classification(self, image: bytes) -> str:

@@ -33,6 +33,14 @@ class ImageCaptchaResult:
     elapsed_seconds: float
 
 
+def _validate_image(image: bytes) -> None:
+    try:
+        with Image.open(io.BytesIO(image)) as source:
+            source.verify()
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError) as exc:
+        raise ImageDecodeError("image bytes are not a supported image") from exc
+
+
 def _get_ocr() -> _OcrEngine:
     global _ocr_instance
     if _ocr_instance is None:
@@ -92,7 +100,7 @@ def clean_captcha(image: bytes, *, threshold: int = 85) -> bytes:
             output = io.BytesIO()
             cleaned.save(output, format="PNG")
             return output.getvalue()
-    except (UnidentifiedImageError, OSError, ValueError) as exc:
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError) as exc:
         raise ImageDecodeError("image bytes are not a supported image") from exc
 
 
@@ -106,6 +114,7 @@ def solve_image(
 
     if not isinstance(image, bytes) or not image:
         raise ImageDecodeError("image must contain bytes")
+    _validate_image(image)
     started = time.perf_counter()
     prepared = clean_captcha(image, threshold=threshold) if preprocess else image
     recognized = _get_ocr().classification(prepared)
