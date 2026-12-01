@@ -1,0 +1,12 @@
+AetherSolver OSS
+Copyright (c) 2026 zSnow
+
+This repository is the sanitized, community-oriented open-source edition of
+AetherSolver. It contains a deliberately limited, independently usable subset
+rewritten and extracted from the author's private AetherSolver platform.
+
+Canonical source: https://github.com/zSnowww/AetherSolver-OSS
+License: GNU Affero General Public License v3.0 only (AGPL-3.0-only)
+
+The AetherSolver name identifies the project and its origin. This notice does
+not grant trademark rights or imply endorsement of modified deployments.
