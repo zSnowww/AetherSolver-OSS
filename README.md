@@ -9,13 +9,12 @@ aportar herramientas útiles a la comunidad de código abierto.
 
 > [!IMPORTANT]
 > Este repositorio **no es la versión completa de AetherSolver**. Es una edición
-> comunitaria deliberadamente sanitizada: no contiene la API privada, bypasses
-> de WAF, generación de tokens o cookies de sesión, fingerprints, proxies,
-> infraestructura de producción ni módulos de pagos.
+> comunitaria deliberadamente sanitizada. Su primera versión comienza con un
+> conjunto pequeño de componentes independientes y auditables.
 
 La plataforma completa continúa siendo un proyecto privado. Esta edición publica
-solo componentes que pueden mantenerse como una biblioteca independiente y
-auditable sin exponer operaciones, clientes ni técnicas sensibles.
+componentes de forma gradual, después de separarlos, revisarlos y documentarlos
+para que puedan mantenerse sin exponer operaciones, clientes ni datos sensibles.
 
 ## Qué incluye
 
@@ -81,27 +80,20 @@ print(result.elapsed_seconds)
 También puedes usar `solve_base64(...)` con Base64 puro o un data URI
 `data:image/png;base64,...`.
 
-## Qué no incluye
+## Liberación gradual
 
-La separación es intencional. Este repositorio no incluye:
-
-- Solvers de Cloudflare, DataDome, PerimeterX, Akamai, Kasada o servicios
-  equivalentes.
-- Automatización stealth, síntesis biométrica o spoofing de identidad.
-- Obtención o replay de cookies, clearances o tokens de autorización.
-- Cifrado o procesamiento de tarjetas y pasarelas de pago.
-- Autenticación comercial, telemetría, Redis, Supabase, despliegues o secretos.
-
-No se aceptarán contribuciones que intenten reintroducir esas capacidades en la
-edición comunitaria.
+Esta es la primera entrega pública, no una declaración de alcance definitivo.
+Otros módulos podrán incorporarse poco a poco cuando estén suficientemente
+desacoplados, sanitizados, probados y documentados. La idea es crecer con calma,
+escuchar a la comunidad y mantener cada entrega revisable, sin publicar de golpe
+la plataforma privada completa.
 
 ## Para qué existe esta edición
 
 AetherSolver OSS busca compartir piezas técnicas concretas, recibir mejoras
 auditables y ofrecer una base educativa a desarrolladores interesados en OCR y
 pruebas de trabajo. Publicar una parte responsable del proyecto permite ayudar a
-la comunidad sin convertir el repositorio privado completo en una herramienta de
-abuso lista para desplegar.
+la comunidad mientras la edición pública evoluciona a un ritmo responsable.
 
 Si encuentras un bug, una incompatibilidad con ALTCHA o una mejora del pipeline
 de imágenes, abre un issue o envía un pull request. Lee [CONTRIBUTING.md](CONTRIBUTING.md)

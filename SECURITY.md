@@ -14,5 +14,5 @@ have explicit permission to assess.
 ## Scope
 
 Security reports should concern this public library and its supported
-dependencies. The private AetherSolver platform, external services, and attempts
-to add excluded solver capabilities are outside this repository's scope.
+dependencies as they exist in this repository. Modules that may be published in
+future releases enter this policy's scope once their code is added here.

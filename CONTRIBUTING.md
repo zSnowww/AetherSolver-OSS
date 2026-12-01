@@ -5,10 +5,10 @@ Thanks for helping improve AetherSolver OSS.
 ## Scope
 
 Contributions should improve the local ALTCHA PoW implementation, image OCR,
-tests, documentation, portability, or developer experience. Changes that add
-WAF bypasses, clearance or session-token harvesting, fingerprint spoofing,
-payment processing, proxy rotation, or private-service integrations are outside
-this repository's scope and will not be accepted.
+tests, documentation, portability, or developer experience. The public scope may
+grow gradually as additional modules are separated, sanitized, tested, and
+documented. For a substantial new capability, open an issue first so its design,
+maintenance burden, and safe public boundary can be discussed.
 
 ## Development
 
